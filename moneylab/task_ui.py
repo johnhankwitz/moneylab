@@ -422,6 +422,7 @@ def render_purchase():
         if facts['gap']:
             st.warning(f"This purchase needs {money(facts['gap'])} more than the {money(facts['cash'])} in available cash.".replace('$',r'\$'))
         else:
+            st.success("Yes, your available cash covers this purchase.")
             h.prose(f"This {money(facts['price'])} purchase would leave **{money(facts['remaining'])} in cash**.")
             st.metric('Cash after purchase',money(facts['remaining']))
         effective={**metadata,'unknown':[k for k in metadata.get('unknown',[]) if not (result.get('temporary_cash') and k=='checking')]}
