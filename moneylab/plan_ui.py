@@ -354,10 +354,11 @@ def render_setup():
     _caption(("Choose the amount and deadline you want to test.", "These figures tell us whether extra saving has somewhere to come from.", "Confirm what you already have, without counting goal savings twice.")[step])
     _caption("Blank means unknown. Enter $0 when you know there is nothing to record. Your answers stay here when you go Back.")
 
-    def field(label, key, parent=st, help=None):
+    def field(label, key, parent=st, help=None, placeholder="Enter 0 if none"):
         return parent.number_input(label, min_value=0.0, max_value=1e12,
                                    value=float(draft[key]) if draft.get(key) is not None else None,
-                                   step=25.0, format="%.2f", key=f"setup_{key}", help=help)
+                                   step=25.0, format="%.2f", key=f"setup_{key}", help=help,
+                                   placeholder=placeholder)
 
     values = {}
     if step == 0:
@@ -367,7 +368,7 @@ def render_setup():
             if priority != "Understand my money":
                 values["goal_name"] = st.text_input("Give your goal a name", value=draft.get("goal_name", ""),
                                                    placeholder="Emergency fund, first apartment, a car…", max_chars=60)
-                values["target"] = field("How much do you want to save? ($)", "target", help="For an emergency fund, choose a cushion that feels useful to you. You can change it later.")
+                values["target"] = field("How much do you want to save? ($)", "target", placeholder="e.g. 5000", help="For an emergency fund, choose a cushion that feels useful to you. You can change it later.")
                 values["goal_months"] = st.number_input("In how many months?", min_value=1, max_value=600, value=draft.get("goal_months", 12))
             submitted = st.form_submit_button("Continue", type="primary")
         if submitted:

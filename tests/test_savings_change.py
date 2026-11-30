@@ -160,3 +160,20 @@ def test_goal_balance_series_lines_up_with_the_summaries():
     assert series['target']==4000.0 and series['deadline']==6
     assert series['current'][6]==3700.0 and series['test'][6]==4000.0
     assert series['months'][-1]>=series['deadline']
+
+
+def test_headline_explains_early_finish_without_repeating_itself():
+    blocks=acceptance_profile();blocks[0]['monthly_amount']='3100'
+    result=headline(blocks,'350','0',extra='100')
+    assert result['tone']=='success'
+    assert 'in 5 months, ahead of your month-6 deadline' in result['text']
+    assert 'by month 6' not in result['text']
+
+
+def test_overspent_budget_gets_no_save_more_suggestion():
+    from moneylab.goal_result import goal_result
+    blocks=acceptance_profile();blocks[0]['monthly_amount']='2000'
+    answer=goal_result(blocks)
+    assert answer['additional_needed'] is None
+    assert 'bills are higher than your income' in answer['position_summary']
+    assert 'more each month would close the gap' not in answer['position_summary']

@@ -127,7 +127,10 @@ def goal_result(blocks, *, missing=(), preference=None):
         finding = (f"Add your {MISSING_LABELS.get(missing[0],missing[0])} to check your "
                    f"{money(outlook['target'])} {goal['name']} goal in {outlook['deadline']} months.")
     difference = outlook['projected'] - outlook['target']
-    additional_needed = None if missing else _additional_savings_needed(items, goal, outlook)
+    # When recorded bills already exceed income there is no money to add to savings,
+    # so no "save more" amount is offered.
+    overspent = flow < ZERO
+    additional_needed = None if (missing or overspent) else _additional_savings_needed(items, goal, outlook)
     if missing:
         labels = ', '.join(MISSING_LABELS.get(item, item) for item in missing)
         status = 'More information needed'
@@ -144,6 +147,9 @@ def goal_result(blocks, *, missing=(), preference=None):
         deadline_summary = f"{money(outlook['projected'])} projected in {outlook['deadline']} months"
         needed = (f" Saving {money(additional_needed)} more each month would close the gap."
                   if additional_needed is not None else '')
+        if overspent:
+            needed = (" Your recorded bills are higher than your income, so there is no money to add "
+                      "to savings until spending comes down.")
         position_summary=(f"The current pace leaves you {money(outlook['gap'])} short of your "
                           f"{money(outlook['target'])} {goal['name']} target.{needed}")
     result = dict(goal=goal, outlook=outlook, finding=finding, kind='missing' if missing else 'unreachable',

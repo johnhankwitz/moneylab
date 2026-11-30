@@ -124,8 +124,11 @@ def scenario_headline(current, tested, goal_name, *, added_saving=ZERO):
     if new_gap == ZERO:
         tone = 'success'
         if cur_gap > ZERO:
-            early = f", in {_months(new_done)}" if new_done is not None and new_done < deadline else ''
-            text = (f"This reaches your {target} {goal_name} goal by month {deadline}{early}. "
+            if new_done is not None and new_done < deadline:
+                timing = f"in {_months(new_done)}, ahead of your month-{deadline} deadline"
+            else:
+                timing = f"by month {deadline}"
+            text = (f"This reaches your {target} {goal_name} goal {timing}. "
                     f"Your current plan is {money(cur_gap)} short.")
         elif new_done is not None and cur_done is not None and new_done != cur_done:
             difference = abs(cur_done - new_done)
