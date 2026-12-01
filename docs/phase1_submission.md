@@ -41,10 +41,10 @@ The advantage of this limited scope is a reliable application that is feasible t
 
 ## Code and demonstrations
 
-- **GitHub repository:** https://github.com/jbj-02/moneylab
+- **GitHub repository:** https://github.com/johnhankwitz/moneylab
 - **Main application:** `app.py`
 - **Core code:** `moneylab/engine.py`
-- **Browser-based Python notebook:** https://colab.research.google.com/github/jbj-02/moneylab/blob/main/notebooks/phase1_demo.ipynb
+- **Browser-based Python notebook:** https://colab.research.google.com/github/johnhankwitz/moneylab/blob/main/notebooks/phase1_demo.ipynb
 - **Automated tests:** `tests/`
 
 The notebook uses the source hosted on GitHub and demonstrates the exact engine used by the Streamlit dashboard. To meet the professor's requirement for a **shared Colab notebook**, open the notebook in Colab, save a copy to Google Drive, and configure sharing according to the professor's access instructions. Providing only a GitHub link should not be assumed to satisfy the sharing requirement.

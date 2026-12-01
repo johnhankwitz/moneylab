@@ -4,7 +4,16 @@ MoneyLab helps students, recent graduates and early-career professionals turn th
 
 [Open MoneyLab](https://moneylab-dev.streamlit.app/) · [Project documentation](docs/README.md)
 
-[![Python checks](https://github.com/jbj-02/moneylab/actions/workflows/tests.yml/badge.svg)](https://github.com/jbj-02/moneylab/actions/workflows/tests.yml)
+## Try it in 30 seconds
+
+1. Open the [live app](https://moneylab-dev.streamlit.app/). If it shows a "Zzzz, this app has gone to sleep" page, click **Yes, get this app back up!** and wait about 30 seconds.
+2. Scroll down on the home screen and click **Or look around with sample data**. This loads a fictional profile.
+3. Under **Try a change**, click **Try saving $19.45 more a month**, or type your own amount in **Extra to save each month toward this goal**. The message and chart show whether the goal is reached and when. Nothing changes in your plan until you apply a change on purpose.
+4. Open **Can I buy this?** in the sidebar, enter a price such as 900, and select **See impact**.
+
+Data is kept only for the browser session, so reloading the page clears the plan. Settings & data offers a backup download.
+
+[![Python checks](https://github.com/johnhankwitz/moneylab/actions/workflows/tests.yml/badge.svg)](https://github.com/johnhankwitz/moneylab/actions/workflows/tests.yml)
 
 ## Build a plan
 
@@ -25,7 +34,7 @@ Projections use monthly averages, constant entered rates and the balances you re
 Use Python 3.12 or newer.
 
 ```sh
-git clone https://github.com/jbj-02/moneylab.git
+git clone https://github.com/johnhankwitz/moneylab.git
 cd moneylab
 python -m venv .venv
 ```
@@ -53,6 +62,6 @@ Run the automated suite with `python -m pytest -q`. GitHub Actions also runs des
 
 MoneyLab uses entered figures and has no bank connection. Public deployments are session-only and disclose that status. For single-user development, `MONEYLAB_LOCAL_STORE` enables private-file SQLite saving only with a loopback server address. This is plaintext local storage, without account authentication, and must not be publicly exposed. Workspace versions 1–4 import into version 5; exports also preserve unknowns, example-data labels, preferences and the selected schedule. The optional decision parser runs locally without an AI API key. Private feedback delivery requires the owner's Formspree endpoint.
 
-[Phase 1 submission](docs/phase1_submission.md) · [Phase 1 Colab demo](https://colab.research.google.com/github/jbj-02/moneylab/blob/main/notebooks/phase1_demo.ipynb)
+[Phase 1 submission](docs/phase1_submission.md) · [Phase 1 Colab demo](https://colab.research.google.com/github/johnhankwitz/moneylab/blob/main/notebooks/phase1_demo.ipynb)
 
 All rights reserved. The project currently has no open-source license.
