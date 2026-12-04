@@ -177,3 +177,12 @@ def test_overspent_budget_gets_no_save_more_suggestion():
     assert answer['additional_needed'] is None
     assert 'bills are higher than your income' in answer['position_summary']
     assert 'more each month would close the gap' not in answer['position_summary']
+
+
+def test_goal_result_offers_the_next_decisions_without_the_sidebar():
+    from test_action_ui import start
+    from test_goal_result import rescue_profile
+    app = start(rescue_profile())
+    labels = [link.proto.label for link in app.get('page_link')]
+    for expected in ('Can I buy this?', 'Plan a move', 'Edit figures'):
+        assert expected in labels

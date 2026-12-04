@@ -278,7 +278,16 @@ def render_goal(blocks,metadata,reviewed):
     pending=st.session_state.get('ml_plan_preview')
     if pending and pending['source_signature']!=signature(blocks):
         st.warning('Your figures changed. Test again before applying the earlier alternative.')
-    st.page_link('pages/1_My_Money.py',label='Edit figures')
+    if answer['kind']!='missing':
+        # A clear next step after the answer and the playground, so the journey
+        # continues without opening the sidebar.
+        st.markdown('<div class="ml-eyebrow">KEEP GOING</div>',unsafe_allow_html=True)
+        left,middle,right=st.columns(3)
+        left.page_link('pages/3_Explore.py',label='Can I buy this?')
+        middle.page_link('pages/7_Moving_Out_Alpha.py',label='Plan a move')
+        right.page_link('pages/1_My_Money.py',label='Edit figures')
+    else:
+        st.page_link('pages/1_My_Money.py',label='Edit figures')
     with st.expander('See details'):
         if not metadata['unknown']:
             a,b,c=st.columns(3)
